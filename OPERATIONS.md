@@ -48,3 +48,27 @@ A marker file exists while an export is incomplete, and it blocks fallback reads
 read-only. `recover NEWPATH` builds a checked candidate database and refuses an
 existing path. It never replaces the live one. Database and files share one disk,
 so they are not a backup of each other.
+
+## Bridge outside writes
+
+Run `python3 -B seat.py --home FOLDER bridge` when a harness has written to
+`MEMORY.md` or `memory/` in that folder, or add the originals folder,
+`bridge /path/originals`, when the originals are kept separately. It runs only
+when called.
+
+- The bridge never writes to the originals. It writes under `--home`.
+- New and edited files become new archive sections, and earlier versions stay.
+- Deletions are reported and recorded as absent. They are never applied to
+  stored versions.
+- A run that finds something new leaves a record under `recall 'bridge run'`. A
+  run with no changes leaves none.
+- Exit status 1 with a printed result means a path was refused or the check
+  still fails. Read the reasons, fix the path and run it again.
+- A refused path in the `--home` folder keeps `check` and `finish` failing until
+  fixed.
+- To accept a file/directory swap, move the new item away, bridge, put it back
+  and bridge again.
+- Bridged text is evidence. Review it and use `finish` to change a fact.
+- Bridge deletions in the `--home` folder before running `sync`, which recreates
+  missing files. If an export is pending, `sync` must run first.
+- Back up `bridge/` with the notes and exports, because recovery needs it.
