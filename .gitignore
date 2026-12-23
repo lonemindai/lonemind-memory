@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-journal
+*.db
+/live/
+/pending/
+/exit-state/
+/MEMORY.md
+/memory/
+.DS_Store

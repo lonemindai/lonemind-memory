@@ -1,0 +1,65 @@
+$ python3 -B exit_file.py --dir "$session" open 'Verify the exported index'
+1
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" open 'Send the reviewed summary'
+2
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" open 'Report the failed import'
+3
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" close 1
+closed #1
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" carry 2 'Awaiting review' --to 'Morning handoff, item 2'
+carried #2
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" gate
+# EXIT
+
+## Standing exit checks
+
+1. Verify every “done” claim on the artifact itself. A report alone is insufficient.
+2. Report every failure from this session.
+3. Close every tracked item touched this session or carry it with a reason.
+4. Deliver every promise to the user or carry it below with its destination.
+
+## Open loops
+
+- #3 Report the failed import
+
+**Carried forward**
+
+- #2 Send the reviewed summary — Awaiting review → Morning handoff, item 2
+
+**BLOCKED**
+[exit 1]
+
+$ python3 -B exit_file.py --dir "$session" close 3
+closed #3
+[exit 0]
+
+$ python3 -B exit_file.py --dir "$session" gate
+# EXIT
+
+## Standing exit checks
+
+1. Verify every “done” claim on the artifact itself. A report alone is insufficient.
+2. Report every failure from this session.
+3. Close every tracked item touched this session or carry it with a reason.
+4. Deliver every promise to the user or carry it below with its destination.
+
+## Open loops
+
+None.
+
+**Carried forward**
+
+- #2 Send the reviewed summary — Awaiting review → Morning handoff, item 2
+
+**PASS**
+[exit 0]
