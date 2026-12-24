@@ -343,6 +343,10 @@ class Seat(Keel):
                             "cite a positive previous ID")
                     withdraw = change.get("withdraw", False)
                     require(type(withdraw) is bool, "withdraw must be a boolean")
+                    if not withdraw or "source" in change:
+                        # Check what was supplied: the note path added below is never blank.
+                        given = change.get("source")
+                        require(isinstance(given, str) and given.strip(), "blank or missing source")
                     if withdraw:
                         require(prior and "value" not in change and "recheck" not in change,
                                 "withdrawal requires just the previous ID and source")

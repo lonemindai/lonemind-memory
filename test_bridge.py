@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 import seat
+from keel import utc_day
 from migrate import migrate
 from seat import DB, PENDING, Seat, main, restore
 
@@ -86,7 +87,9 @@ class BridgeTests(unittest.TestCase):
         self.write("MEMORY.md", edit)
         with self.assertRaisesRegex(ValueError, "differ MEMORY.md"):
             self.cli("check")
+        before = utc_day().isoformat()
         result = json.loads(self.cli("bridge"))
+        run_days = {before, utc_day().isoformat()}
         self.assertEqual(result["brought"], [dict(
             path="MEMORY.md", prior_sha256=digest(FILES["MEMORY.md"]), sha256=digest(edit),
             evidence="bridge/0001/files/MEMORY.md")])
@@ -97,8 +100,9 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(kept.read_bytes(), FILES["MEMORY.md"])
         record, = self.body("bridge run")
         record = json.loads(record)
-        self.assertEqual((record["source"], record["date"], record["origin"], record["brought"]),
-                         ("bridged from the originals", "2026-12-23", "home", result["brought"]))
+        self.assertIn(record["date"], run_days)
+        self.assertEqual((record["source"], record["origin"], record["brought"]),
+                         ("bridged from the originals", "home", result["brought"]))
         # Bridging is evidence only. A fact changes through finish.
         self.assertEqual(self.db.get("kettle").value, "blue")
         self.assert_restores()

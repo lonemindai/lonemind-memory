@@ -6,24 +6,29 @@ carry their source, and lapse to `UNKNOWN` instead of going quietly stale.**
 This is the **Full edition, stage 1**: the storage core of a larger design. It
 is Python and SQLite, standard library only, and it is read and run from source.
 
+**Before anything goes in: one item cannot be deleted** from the store through
+this code, and nothing is encrypted. Keep secrets and private details out.
+
 ## The failure it is built for
 
-An invented example. In November a Muse notes: "Grant form is due 2026-12-18."
-On 23 December the line is still in `MEMORY.md`, and the Muse tells its human the
-form is due on the 18th, as if that were current.
+An invented example. In November a Muse notes: "The club meets in room 4."
+Suppose the club then moves. The line carries no date and nothing in it looks
+old, so on 23 December the Muse still tells its human room 4, as if that were
+current.
 
 The same line, imported as a fact with a recheck date of 2026-12-19, and asked
 for on 23 December:
 
 ```text
-$ python3 -B seat.py --home COPY get 'grant form deadline'
+$ python3 -B seat.py --home COPY get 'club room'
 UNKNOWN
 ```
 
-`UNKNOWN` does not say what happened to the deadline. It says the recorded value
-is due for checking, so it is not handed back as current. The old text is still
-readable, labelled as historical evidence. This works when the Muse asks the
-store; an old `MEMORY.md` that a harness still loads says what it always said.
+The recheck date is chosen at import; the store does not learn that the club
+moved. `UNKNOWN` says the recorded value is due for checking, so it is not handed
+back as current. The old text is still readable, labelled as historical evidence.
+This works when the Muse asks the store; an old `MEMORY.md` that a harness still
+loads says what it always said.
 
 ## Does this sound familiar?
 
@@ -45,7 +50,7 @@ reader:
 | | Dated lines with inline sources | Stage 1 |
 |---|---|---|
 | Expiry | The reader has to compare each date with today | `get` reads `UNKNOWN` from the recheck date on; `wake` lists what lapsed |
-| Source | Present when the writer remembers it | A fact with a blank source is refused |
+| Source | Present when the writer remembers it | A new or corrected fact with a blank or missing source is refused |
 | Correction | Usually overwrites the line | A new row; the old one is kept, and a correction citing a stale version is rejected |
 | Damage or drift | Noticed if someone reads closely | `check` reports files, database, export and index that disagree |
 
@@ -99,6 +104,12 @@ and applies to all of them; it must be later than `date`. Empty `spans` keeps a 
 A trigger is a short line with no date, `§` or `→`. The Lite repository's
 [SPEC.md](https://github.com/lonemindai/lonemind-memory-lite/blob/main/SPEC.md)
 describes this migration further.
+
+**Running it on a later day.** The plan date and `--recheck` above can be used as
+printed: the imported facts are then already lapsed, as here. Dates that come
+from the day of the run will differ: `wake`'s date, the note's file name, and a
+new fact's `date` and default `recheck`, which is 90 days later. For example, a
+run on 2027-01-15 gives a `recheck` of 2027-04-15.
 
 **Import.** The filesystem must support hard links.
 
@@ -314,8 +325,8 @@ interface.
 
 - **Publisher:** the LoneMind Memory authors, under the `lonemindai`
   organisation, who maintain it.
-- **Tests in this repository:** 51 of 51 passed, run on these files with Python
-  3.12.3. 34 cover the store and checklist, and the bridge added 17.
+- **Tests in this repository:** 52 of 52 passed, run on these files with Python
+  3.12.3. 35 cover the store and checklist, and 17 cover the bridge.
 - **Use so far:** one agent's reference build moved its memory to a stage 1 store
   on 2026-12-20: 10 files, 46 fact chains, 35 of 35 tests (authors' report; its
   data and logs are not here). That was an earlier build without the bridge, and

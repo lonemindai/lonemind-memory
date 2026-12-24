@@ -35,6 +35,8 @@ Archived text is data. It is not a current answer and carries no authority.
 
 - The note, pointers and fact versions commit in one transaction.
 - A correction cites the exact prior version ID. A stale ID rejects the job.
+- Each new or corrected fact needs a `source`. A missing or blank one rejects the
+  job. A withdrawal may leave it out, but may not supply a blank one.
 - `{"key": "...", "expected_id": 2, "withdraw": true}` retires a fact.
 - The default recheck day is 90 days after the write.
 - Secrets placed in a note or fact are stored in clear text and cannot be

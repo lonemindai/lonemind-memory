@@ -23,7 +23,7 @@ class LiveTests(unittest.TestCase):
             db.put("colour", "old", source="fixture", date="2026-12-20", recheck="2027-12-20")
             db.sync(self.home)
         self.job = dict(slug="update", model="test", note="the evidence\n",
-                        facts=[dict(key="colour", value="new", expected_id=1)])
+                        facts=[dict(key="colour", value="new", expected_id=1, source="fixture")])
 
     def store(self):
         return Seat(self.path, today=lambda: date(2026,12,20))
@@ -44,11 +44,25 @@ class LiveTests(unittest.TestCase):
             restore(self.home,self.path)
 
     def test_rejected_batch(self):
-        self.job["facts"].insert(0,dict(key="other",value="no"))
+        self.job["facts"].insert(0,dict(key="other",value="no",source="fixture"))
         self.job["facts"][1]["expected_id"]=9
         with self.store() as db:
             old=db.export()
             with self.assertRaises(ValueError):
+                db.finish(self.home,self.job)
+            self.assertEqual(db.export(),old)
+            self.assertEqual(db.verify(self.home)["documents"],1)
+            self.assertFalse((self.live/PENDING).exists())
+
+    def test_blank_source_is_refused(self):
+        with self.store() as db:
+            old=db.export()
+            for given in ({},{"source":""},{"source":" \n\t"},{"source":None}):
+                self.job["facts"]=[dict(key="other",value="x",**given)]
+                with self.subTest(given=given), self.assertRaisesRegex(ValueError,"blank or missing source"):
+                    db.finish(self.home,self.job)
+            self.job["facts"]=[dict(key="colour",expected_id=1,withdraw=True,source=" ")]
+            with self.assertRaisesRegex(ValueError,"blank or missing source"):
                 db.finish(self.home,self.job)
             self.assertEqual(db.export(),old)
             self.assertEqual(db.verify(self.home)["documents"],1)
@@ -61,7 +75,7 @@ class LiveTests(unittest.TestCase):
             self.assertIs(db.get("colour"),UNKNOWN)
             self.assertIs(db.open_section("§F1"),UNKNOWN)
             self.assertEqual(list(db.review())[0]["id"],2)
-            self.job.update(slug="renew",facts=[dict(key="colour",expected_id=2,value="fresh")])
+            self.job.update(slug="renew",facts=[dict(key="colour",expected_id=2,value="fresh",source="fixture")])
             db.finish(self.home,self.job)
             self.assertEqual(db.open_section("§F1").value,"fresh")
 
