@@ -6,8 +6,28 @@ carry their source, and lapse to `UNKNOWN` instead of going quietly stale.**
 This is the **Full edition, stage 1**: the storage core of a larger design. It
 is Python and SQLite, standard library only, and it is read and run from source.
 
-**Before anything goes in: one item cannot be deleted** from the store through
-this code, and nothing is encrypted. Keep secrets and private details out.
+**Before anything goes in: one item cannot be deleted** from the local stage 1 store through
+its API, and nothing is encrypted. Keep secrets and private details out.
+
+## Optional sharing: [Net](net/README.md) (test-stage, off by default)
+
+Local use starts no service and needs no account. Run
+`python3 -B -m unittest test_default_local` to save and reopen a fact with
+socket creation blocked. The separate Linux prototype tests version conflicts,
+full-text search, retries, backup/restore, a switch, secret filtering with
+[known misses](net/MISSES.md), and single-item erase on synthetic stores.
+These tests do not establish network safety, production recovery, local erase
+or a migration path. The plan is one Keel record model, Net as an adapter
+and [Lite](https://github.com/lonemindai/lonemind-memory-lite) as a smaller
+resource profile, not a separate truth store.
+
+[Ranking](net/ranking.py) takes supplied rows only: personal or shared scope,
+keyword overlap or personalized PageRank with keyword fallback. It finds
+evidence, not truth. It is not installed in the local lookup path.
+For comparison, three runs of a fixed question set against an earlier
+external system gave identical counts: handoff 12/15, month-old 0/15,
+superseded 10/15 (zero stale replies), unknown 5/5. These are a baseline,
+not results for this implementation or Lite.
 
 ## The failure it is built for
 
@@ -271,7 +291,7 @@ long-run results from others before relying on it.
 
 ## What the code touches
 
-- No network modules are imported. `keel.py`, `seat.py`, `migrate.py` and
+- The local stage 1 tools import no network modules. `keel.py`, `seat.py`, `migrate.py` and
   `exit_file.py` launch no other program. `demo_exit.py` and some tests start the
   current Python interpreter on files in this folder, without a shell.
 - Neither `migrate.py` nor `seat.py` edits or overwrites an existing
@@ -283,7 +303,7 @@ long-run results from others before relying on it.
 
 ## Later stages: design, not product
 
-Stage 1 is the only stage in this repository. Parts of the wider programme design
+Stage 1 remains the local core. Parts of the wider programme design
 are not in this code, including a layer named CarrierWave. No stage list or dates
 are published here, and feature boundaries between Full and Lite are not settled.
 

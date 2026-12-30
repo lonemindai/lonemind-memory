@@ -1,7 +1,7 @@
 # SHA-256 of each file
 
-These describe the files as staged. A listing kept beside the files shows
-consistency, not who published them.
+These describe every tracked file except HASHES.md itself. A listing kept
+beside the files shows consistency, not who published them.
 
 | File | SHA-256 |
 |---|---|
@@ -10,7 +10,7 @@ consistency, not who published them.
 | `CAPABILITIES.md` | `822fdcd8269e3114f354f6557379b041e4d2df42d610cac918779d509bc5451a` |
 | `LICENSE` | `cc60f8748b97533969ec6c0fbe617093f1be761b8ce5614c139483416421b69c` |
 | `OPERATIONS.md` | `dd40e4474c23d5ec185e57552b58f22f7cabc7447fca7d1929c6cc2777e14ec9` |
-| `README.md` | `90ea1adc79324dce7d9d9e1ebc4eaa2eeb0ebf87fc74c3e46202c4dcb7ea1825` |
+| `README.md` | `8f32321dba8f961ef824609463147b04790a95d4090a9a7513f582187bd5b625` |
 | `demo.py` | `26ed667aac668399ba5201050fa2ef34933d3c5aa98cc33867a5432064aabdcd` |
 | `demo_exit.py` | `be6436dd6bcc9717760e9f6522964c0bb2fa8065235800bd404ade369da39d12` |
 | `exit-demo/EXIT.md` | `7a83f8a1c8e3eea25e0af66dcd001c8fe2c4bd0bbfa0d4698a143a4a460a3fb8` |
@@ -18,9 +18,29 @@ consistency, not who published them.
 | `exit_file.py` | `225a4abe3b8d7805e4c6de7eff46457ebfed679d08ca0fad7d36c523604050ea` |
 | `keel.py` | `6e71ca3c38e73c093cac323c716e6ab8c6ee261fce3de14e53db7b65e69b1fad` |
 | `migrate.py` | `67c073ee0471dacf2e9253c01414010b5cf5514fcaeaf48887af25e016e87537` |
+| `net/MISSES.md` | `507df562a02122256286c7c6e5051cd48be739066d487a9c9e9fcbd161788078` |
+| `net/README.md` | `8cf4985705d93915225354f1ed7e952059d988df69b622c5fae6c91ab3040f47` |
+| `net/backup.py` | `3dce67a66e48b39cfa11666b539995893ee7d6a4c39a6729fa504fcddddad396` |
+| `net/lmnet.py` | `a7240337f621640def122950669e4980595ee9f4bea80d336f5b91b7de088bd9` |
+| `net/lmnetd.py` | `4e845b453ed59fd26fc1088f1fa57faf43b75abb09184e6c535ecd2c4f207175` |
+| `net/net-schema.sql` | `7fa54fc9c6db8483cfddb7fd62ceff75f4cfa793f311062de419fecccf89d81f` |
+| `net/ranking.py` | `e3cef6440d02342f7dafee473d69fc52df781580bfd805bfa3a6d6c6a5a5f85b` |
+| `net/scrub.py` | `13bb5daa6e4e9cd07be42525f5153e06a21b603d41b08660cb8d7bf076f2624c` |
+| `net/store.py` | `c141a98b65c879854589f320dec1fc0d395fd01dae4d5a830faef90bee9dd0a4` |
+| `net/tests/harness.py` | `4c0075892de31f6aa33f0a6004cafa04287addba67c20e620079162821be1c74` |
+| `net/tests/pause_daemon.py` | `4efa01f1a473737c44c2ec259d94ecab6a7c2270abd51e936e3b0ad3d334e932` |
+| `net/tests/test_backup.py` | `b9b4662134ee40590aa516e656c1acb32d00bdefb86231b27d68aefc0938e457` |
+| `net/tests/test_erase.py` | `f3a8467b9311b0c41655b420164232e19d9f7544997b22c1fff0752099ba1f36` |
+| `net/tests/test_peer.py` | `55d03c1eba1076f11217443169686cdd3b506095ed9016ebceb1072c2985c05f` |
+| `net/tests/test_ranking.py` | `eab973ae397ab9a304f6c6db438c2ff69abfa91d37b55c4aa0bc62c0436c536a` |
+| `net/tests/test_resend.py` | `8e96ee1b8d85fd9858b9034c12f123d8c777819e688a9492540c2d6a001f0493` |
+| `net/tests/test_rules.py` | `7e32672dc6baf17a1a3cb7db6f8e34f36233e6bb1582dbfec3560f48bc1ea3e1` |
+| `net/tests/test_uninstall.py` | `76881a0086d3c748450dffe8b99836c4a67717e02a014771807c1485c6d1fcca` |
+| `net/uninstall.py` | `e1920f0a12306ad0e1815c5b217a0e561402bb2b80aed6a09074639668b3bb6c` |
 | `schema.sql` | `b3b60531441a7c2df6eb9b1729bb33d523a195e4b15ff7835a945e7553f9a1e5` |
 | `seat.py` | `76cba6880f65193e61478076c4ac50944494a8f3b429ec7a91aa77a55129fdfa` |
 | `test_bridge.py` | `72c3398ae3bc467844d285f3ed8dcf7193f9c74e7960f2102e7016daaa8b36c3` |
+| `test_default_local.py` | `704dd81aa8e893f30c3d82807b82c559a0c71b3f82cafe96388e24c6617b3cc3` |
 | `test_exit_file.py` | `b9848e8b7448e2e7fa2eefe21ec97ffeed8106f71427173093ea6a63428e5d93` |
 | `test_keel.py` | `99069558205d2e41ac6d98de9dfe15cadb95bfa279890b5c778db7cc9b401df0` |
 | `test_seat.py` | `5b689bd9f7e9838d3090a0ebf01919c6bc6953c9d73094ee5e5ea9f1fdd0c368` |
