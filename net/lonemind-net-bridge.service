@@ -1,0 +1,8 @@
+[Unit]
+Description=Copy approved test notes to the local Net socket
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=%h/.local/bin/lmnet --seat amber bridge
+TimeoutStartSec=90
+NoNewPrivileges=yes

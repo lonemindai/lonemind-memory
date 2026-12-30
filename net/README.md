@@ -57,3 +57,55 @@ for table, name, text in (("versions", "key", "value"), ("documents", "name", "b
             print(json.dumps(entry))
 EOF
 ```
+
+## Client v1 (test-stage)
+
+[Contract](CONTRACT.md). The two clients share one disposable Keel cache
+and outbox per local user. Only explicitly read test records are cached;
+this is not a full replica. The server remains the existing version arbiter.
+For a scratch store as above, add these fields to its configuration before
+starting the clients (use absolute paths in a private directory):
+
+- `client_dir`: new directory for local records
+- `note_root`: existing directory for synthetic files only
+- `approval`: path to a JSON file initially containing `{"files":[]}`
+
+`python3 lmnet.py --seat amber save test/club/ink blue --source swatch`
+creates a fact. Read with `python3 lmnet.py --seat indigo read test/club/ink`.
+To replace, pass the current operation UUID as `--replaces`; to retry a
+specific request, preserve its `--op`. Only test-scope save/read and
+read-doc use this opt-in adapter. The remaining administrative and legacy
+commands contact the socket directly. Do not expose the CLI as a model tool.
+
+For MCP, launch `python3 tools_stdio.py --seat amber` from this directory
+with the same configuration in the environment. It serves JSON-RPC on
+stdio only: lmnet_save (key, value, source; optional replaces and op)
+and lmnet_read (key). Use a trusted launcher. No hosted connector,
+desktop integration or identity isolation is implied.
+
+To approve a single invented file, place test-blue.md in the note root.
+Run from here with the scratch configuration exported:
+
+```sh
+python3 - <<'PY'
+import adapter, lmnet, store
+cfg = lmnet.client_config()
+store.write_json(cfg["approval"], {"erase_id": adapter.erase_id(cfg),
+    "files": [{"seat": "amber", "file": "test-blue.md"}]})
+PY
+python3 lmnet.py --seat amber bridge
+python3 lmnet.py --seat indigo read-doc test/amber/test-blue.md
+```
+
+The included systemd user templates assume a launcher in ~/.local/bin
+that sets the configuration and invokes lmnet.py. Review the seat and
+paths before opting in. The timer leaves a minute of scheduling margin.
+When a store is down the next tick reads the latest source, not each
+intermediate edit. A removed file produces one empty version. For a
+corrected document, update the source first, then confirm with
+`bridge --taken test-blue.md`. After erasure, inspect and clean sources
+before renewing approval. The client discards all its local records on
+an erase ledger change, even unrelated queued writes. External erasure
+is detected at the next client access or tick, not while this user is
+offline. Keep the store's data directory accessible to the local client.
+These tradeoffs are for synthetic trials, not production sync.

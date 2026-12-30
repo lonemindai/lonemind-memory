@@ -16,6 +16,10 @@ Local use starts no service and needs no account. Run
 socket creation blocked. The separate Linux prototype tests version conflicts,
 full-text search, retries, backup/restore, a switch, secret filtering with
 [known misses](net/MISSES.md), and single-item erase on synthetic stores.
+[Client v1](net/README.md#client-v1-test-stage) adds opt-in Keel projections,
+CLI and MCP stdio, an explicit note list and user timer templates. Synthetic
+tests exercise cross-seat reads, stale writes, queued recovery, erase
+invalidation, file removal and refusal to follow links.
 These tests do not establish network safety, production recovery, local erase
 or a migration path. The plan is one Keel record model, Net as an adapter
 and [Lite](https://github.com/lonemindai/lonemind-memory-lite) as a smaller

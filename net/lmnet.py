@@ -41,6 +41,7 @@ def build(argv):
     parser.add_argument("--seat", default=os.environ.get("LONEMIND_SEAT"))
     sub = parser.add_subparsers(dest="call", required=True)
     add = sub.add_parser
+    add("bridge").add_argument("--taken", metavar="FILE")
     save = add("save")
     save.add_argument("key")
     save.add_argument("value")
@@ -114,11 +115,36 @@ def timer_backup_failed(cfg, why):
         st.write_json(state_path, state)
 
 
+def client_config():
+    cfg = lmnetd.load_config()
+    extra = Path(__file__).resolve().with_name("client.json")
+    if extra.exists() and "LONEMIND_NET_CONFIG" not in os.environ:
+        settings = json.loads(extra.read_text())
+        for name in ("client_dir", "approval", "note_root"):
+            cfg[name] = settings[name]
+    return cfg
+
+
 def main(argv=None):
     args, request = build(sys.argv[1:] if argv is None else argv)
-    cfg = lmnetd.load_config()
+    cfg = client_config()
     try:
-        reply = send(cfg["socket"], request)
+        if args.call == "bridge":
+            if "client_dir" not in cfg or args.seat not in cfg["seats"]:
+                raise ValueError("configured bridge and seat required")
+            import bridge
+            reply = bridge.run(cfg, args.taken, args.seat)
+        elif ("client_dir" in cfg and args.call in ("read", "read-doc", "save")
+              and request.get("key", request.get("name", "")).startswith("test/")
+              and not request.get("first_saved")):
+            import adapter
+            reply = adapter.call(cfg, request)
+        else:
+            reply = send(cfg["socket"], request)
+            if args.call == "erase" and reply["ok"] and "client_dir" in cfg:
+                import adapter
+                with adapter.locked(cfg):
+                    pass  # invalidate before returning to the caller
     except (OSError, ValueError) as error:
         why = f"{type(error).__name__}: {error}"
         print(json.dumps({"ok": False, "result": "not-reachable", "detail": why}))

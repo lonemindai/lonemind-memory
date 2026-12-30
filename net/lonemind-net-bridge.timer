@@ -1,0 +1,8 @@
+[Unit]
+Description=Check approved notes within five minutes
+[Timer]
+OnActiveSec=10s
+OnUnitActiveSec=4min
+AccuracySec=1s
+[Install]
+WantedBy=timers.target
