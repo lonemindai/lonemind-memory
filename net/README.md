@@ -1,4 +1,8 @@
-# Optional Net store • test-stage
+# Optional Net store • v0.1.0
+
+Published and off by default: nothing here runs until you configure and start it.
+Tested on invented data only. There is no migration tool for existing memories.
+The v1 adapter and note bridge use only `test/` names.
 
 Linux, Python 3.11+, SQLite with FTS5. From this directory run
 `for t in tests/test_*.py; do python3 -B "$t" || exit 1; done` as a non-root user.
@@ -58,7 +62,7 @@ for table, name, text in (("versions", "key", "value"), ("documents", "name", "b
 EOF
 ```
 
-## Client v1 (test-stage)
+## Client v1
 
 [Contract](CONTRACT.md). The two clients share one disposable Keel cache
 and outbox per local user. Only explicitly read test records are cached;
@@ -108,4 +112,6 @@ before renewing approval. The client discards all its local records on
 an erase ledger change, even unrelated queued writes. External erasure
 is detected at the next client access or tick, not while this user is
 offline. Keep the store's data directory accessible to the local client.
-These tradeoffs are for synthetic trials, not production sync.
+The repository tests invoke the bridge directly, not through systemd. Separate
+checks used invented data with `test_mode=false` and the supplied timer with a
+seat-specific service.

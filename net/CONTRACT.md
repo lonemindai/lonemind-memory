@@ -1,4 +1,4 @@
-# Keel / Net client contract v1 (test-stage)
+# Keel / Net client contract v1
 
 1. Address = store identity + shared test scope + kind (fact or document)
    + exact key/name. Local Keel keys encode the address without delimiter

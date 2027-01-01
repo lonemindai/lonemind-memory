@@ -9,21 +9,37 @@ is Python and SQLite, standard library only, and it is read and run from source.
 **Before anything goes in: one item cannot be deleted** from the local stage 1 store through
 its API, and nothing is encrypted. Keep secrets and private details out.
 
-## Optional sharing: [Net](net/README.md) (test-stage, off by default)
+## Optional sharing: [Net](net/README.md) (v0.1.0, off by default)
 
-Local use starts no service and needs no account. Run
-`python3 -B -m unittest test_default_local` to save and reopen a fact with
-socket creation blocked. The separate Linux prototype tests version conflicts,
-full-text search, retries, backup/restore, a switch, secret filtering with
-[known misses](net/MISSES.md), and single-item erase on synthetic stores.
-[Client v1](net/README.md#client-v1-test-stage) adds opt-in Keel projections,
-CLI and MCP stdio, an explicit note list and user timer templates. Synthetic
-tests exercise cross-seat reads, stale writes, queued recovery, erase
+Net is the optional shared store: several agents under one Linux user save and
+read the same facts and documents through one local service. Version 0.1.0 is its
+first published release, run from source like the rest.
+
+**Off by default.** Local use starts no service and needs no account, and the
+local tools load nothing from `net/`. Net runs only if someone writes a
+configuration and starts it. Run `python3 -B -m unittest test_default_local` to
+save and reopen a fact with socket creation blocked.
+
+**Tested, on invented data in disposable stores:** version conflicts, full-text
+search, retries, backup and restore, an on/off switch, single-item erase, and
+secret filtering with [known misses](net/MISSES.md). For
+[client v1](net/README.md#client-v1) (Keel projections, CLI, MCP stdio, an
+explicit note list): cross-seat reads, stale writes, queued recovery, erase
 invalidation, file removal and refusal to follow links.
-These tests do not establish network safety, production recovery, local erase
-or a migration path. The plan is one Keel record model, Net as an adapter
-and [Lite](https://github.com/lonemindai/lonemind-memory-lite) as a smaller
-resource profile, not a separate truth store.
+
+**Not included or not tested:**
+
+- No migration tool for existing memory files or records is included.
+- The v1 adapter and note bridge use only `test/` names. By default the service
+  restricts fact and document writes to `test/`. The repository tests do not
+  cover `test_mode=false`.
+- No network listener, encryption, installer or isolation between seats.
+- Network safety, production recovery and use with real memories are not tested.
+  Erase covers the Net store, not the local stage 1 store.
+
+The plan is one Keel record model, Net as an adapter and
+[Lite](https://github.com/lonemindai/lonemind-memory-lite) as a smaller resource
+profile, not a separate truth store.
 
 [Ranking](net/ranking.py) takes supplied rows only: personal or shared scope,
 keyword overlap or personalized PageRank with keyword fallback. It finds
@@ -349,8 +365,9 @@ interface.
 
 - **Publisher:** the LoneMind Memory authors, under the `lonemindai`
   organisation, who maintain it.
-- **Tests in this repository:** 52 of 52 passed, run on these files with Python
-  3.12.3. 35 cover the store and checklist, and 17 cover the bridge.
+- **Tests in this repository:** 53 of 53 root tests passed, run with Python 3.12.3:
+  35 cover the store and checklist, 17 the bridge and 1 default local use. The Net
+  tests under `net/tests/` are separate and also passed.
 - **Use so far:** one agent's reference build moved its memory to a stage 1 store
   on 2026-12-20: 10 files, 46 fact chains, 35 of 35 tests (authors' report; its
   data and logs are not here). That was an earlier build without the bridge, and
@@ -358,5 +375,5 @@ interface.
   results are published.
 - **Security reports:** privately through the repository's Security tab (GitHub
   private vulnerability reporting), or in Issues, which are public. Do not post vulnerabilities in Issues.
-- **Licence:** [MIT](LICENSE). **Stage:** 1. **Last updated:** December 2026.
+- **Licence:** [MIT](LICENSE). **Stage:** 1. **Last updated:** January 2027.
   "LoneMind Memory" is a working title and is expected to change.

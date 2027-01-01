@@ -10,7 +10,7 @@ beside the files shows consistency, not who published them.
 | `CAPABILITIES.md` | `822fdcd8269e3114f354f6557379b041e4d2df42d610cac918779d509bc5451a` |
 | `LICENSE` | `cc60f8748b97533969ec6c0fbe617093f1be761b8ce5614c139483416421b69c` |
 | `OPERATIONS.md` | `dd40e4474c23d5ec185e57552b58f22f7cabc7447fca7d1929c6cc2777e14ec9` |
-| `README.md` | `edee08218547cda89cb78c126a16b350f6b83cd20abf4c87637970754d14ffd6` |
+| `README.md` | `80b6cbb9ab665f2e0e6ca3fe547da7fe3d925f1c15f6d73fe832592deb2abfd8` |
 | `demo.py` | `26ed667aac668399ba5201050fa2ef34933d3c5aa98cc33867a5432064aabdcd` |
 | `demo_exit.py` | `be6436dd6bcc9717760e9f6522964c0bb2fa8065235800bd404ade369da39d12` |
 | `exit-demo/EXIT.md` | `7a83f8a1c8e3eea25e0af66dcd001c8fe2c4bd0bbfa0d4698a143a4a460a3fb8` |
@@ -18,9 +18,9 @@ beside the files shows consistency, not who published them.
 | `exit_file.py` | `225a4abe3b8d7805e4c6de7eff46457ebfed679d08ca0fad7d36c523604050ea` |
 | `keel.py` | `6e71ca3c38e73c093cac323c716e6ab8c6ee261fce3de14e53db7b65e69b1fad` |
 | `migrate.py` | `67c073ee0471dacf2e9253c01414010b5cf5514fcaeaf48887af25e016e87537` |
-| `net/CONTRACT.md` | `4db9cd6b2531a2da8c6a4f0a5547843199b71bbb241191d5c574135e164161c8` |
+| `net/CONTRACT.md` | `27c61c4e7845b68e8504214a6100e105c4f2caa1972f5bf56b2cc9feea6629cc` |
 | `net/MISSES.md` | `507df562a02122256286c7c6e5051cd48be739066d487a9c9e9fcbd161788078` |
-| `net/README.md` | `2c60dbb4b926a13af6beb1e03e93f1684ebf1c6ce0924efdc45b6af4735bffd6` |
+| `net/README.md` | `4b4d87f9f22ca4a35ad2bfa75378c8e42a8d58bc37f97cf84ebb2f1b76267cfc` |
 | `net/adapter.py` | `1900db56d801bb6de0150813683a0a4c7bc52e1cc0f5dd91b252d68c7ee007f7` |
 | `net/backup.py` | `3dce67a66e48b39cfa11666b539995893ee7d6a4c39a6729fa504fcddddad396` |
 | `net/bridge.py` | `7b60810fa3d45bfb0655a56fb5b6938560965cdb42e1a42a19db2d1db36e3367` |
